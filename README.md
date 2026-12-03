@@ -56,6 +56,27 @@ This is what an efficient, near-random-walk market looks like. A forecast that b
 
 S2F = coins in circulation ÷ coins issued per year, from the real issuance schedule (supply at the four halvings 10.5M, 15.75M, 18.375M, 19.6875M BTC). log(price) = −2.49 + 3.38 · log(S2F), fitted on monthly prices to December 2019: **R² 0.91**. On the 61 months after, actual price was a median **0.36×** of the model (range 0.07–1.50×); in January 2025 the model said **$894,665**, the market **$104,357**. S2F is a step function of time; a good in-sample fit says little about the future.
 
+### 4. What happened after the data ended
+
+The results above use data to 2025-01-22. On 2026-12-02 I checked the published forecasts against the market (prices from public sources: Coinglass, Fortune, Yahoo Finance; BTC about $59,700).
+
+| Forecast | Said | Reality | Deviation |
+|---|---|---|---|
+| Stock-to-Flow, January 2025 | $894,665 | $104,357 | model 8.6× too high |
+| Stock-to-Flow, December 2026 (supply ≈ 20.05M BTC, S2F ≈ 122) | ≈ $931,000 | ≈ $59,700 | model ≈ 15.6× too high |
+| Naive "tomorrow = today", carried from 2025-01-22 ($104k) | ≈ $104k | ≈ $59,700 | −43% (a horizon of almost two years; the naive rule makes no claim at this range) |
+| One-shot ARIMA(5,1,0) from the course | flat ≈ $20,140–20,180 | far above for most of the test window | RMSE $35,541 |
+
+Context: the all-time high of $126,198 came on 2025-10-06; the price is now about 53% below it, and the 2026 low so far is $55,150.
+
+What this adds to the lesson:
+
+- The model that sounded most scientific (S2F, R² 0.91) was the furthest off, and the gap grew with time.
+- The honest result still holds: nothing here forecast the 2025 peak or the fall since, and no model in section 1 would have.
+- **When is the next peak?** These data cannot say. The only thing on offer is an analogy to three earlier cycles (peaks 12–18 months after a halving, then about a year of decline). By that pattern the 2025 peak has already happened, and the next would follow the 2028 halving. Three cycles are not a forecast, and some analysts argue the cycle has broken. Treat it as a story, not a date.
+
+*Checked 2026-12-02. Not investment advice.*
+
 ## Run it
 
 ```bash
